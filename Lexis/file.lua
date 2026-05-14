@@ -40,12 +40,11 @@
 -- end
 -- ```
 
----@class file_handle
+---@class file
 ---@field valid boolean
 ---@field text  string
 ---@field json  json
 
----@class file
 file = {}
 
 --- If a file exists.
@@ -61,5 +60,5 @@ function file.remove(path) end
 --- Opens a file and returns a file handle.
 ---@param path string
 ---@param options { append: boolean, create_if_not_exists: boolean }
----@return file_handle
+---@return file
 function file.open(path, options) end

@@ -16,6 +16,14 @@
 -- Returns your account rockstar ID.
 -- function account.rockstar_id(): integer
 --
+-- ### rid
+-- Returns your account Rockstar ID.
+--
+-- This alias is included from the Lexis changelog, which says
+-- account.rockstar_id was renamed to account.rid. The live docs still list
+-- account.rockstar_id, so both are documented here for compatibility.
+-- function account.rid(): integer
+--
 -- ### stats
 -- Creates an instance of stat.
 -- ---@param name string|integer
@@ -68,6 +76,12 @@ function account.name() end
 --- Returns your account Rockstar ID.
 ---@return integer
 function account.rockstar_id() end
+
+--- Returns your account Rockstar ID.
+---
+--- Changelog compatibility alias for account.rockstar_id().
+---@return integer
+function account.rid() end
 
 --- Creates an instance of stat.
 ---@param name string|integer

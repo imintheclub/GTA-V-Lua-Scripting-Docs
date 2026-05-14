@@ -196,6 +196,8 @@
 ---@field top_right    integer
 ---@field bottom_left  integer
 ---@field bottom_right integer
+---@alias gui.justify integer
+---@alias gui.rounding integer
 ---@class text
 text = {}
 ---@return text
@@ -205,36 +207,36 @@ function text:get_size() end
 ---@param pos vec2
 ---@return text
 function text:position(pos) end
----@param c color
+---@param color color
 ---@return text
-function text:color(c) end
+function text:color(color) end
 ---@param wrap number
 ---@return text
 function text:wrap(wrap) end
 ---@param scale number
 ---@return text
 function text:scale(scale) end
----@param justify integer
+---@param justify gui.justify
 ---@return text
 function text:justify(justify) end
----@param f font
+---@param font font
 ---@return text
-function text:font(f) end
+function text:font(font) end
 ---@class rect
 rect = {}
 ---@return rect
 function rect:draw() end
 ---@return rect
 function rect:filled() end
----@param c color
+---@param color color
 ---@return rect
-function rect:color(c) end
+function rect:color(color) end
 ---@param thickness number
----@param c color
+---@param color color
 ---@return rect
-function rect:outline(thickness, c) end
+function rect:outline(thickness, color) end
 ---@param rounding number
----@param flags? integer
+---@param flags? gui.rounding|integer
 ---@return rect
 function rect:rounding(rounding, flags) end
 ---@param upr_left  color
@@ -259,39 +261,39 @@ function gui.pop_clip() end
 ---@param from      vec2
 ---@param to        vec2
 ---@param thickness number
----@param c         color
+---@param color     color
 ---@return nil
-function gui.line(from, to, thickness, c) end
+function gui.line(from, to, thickness, color) end
 --- Draws a circle.
 ---@param pos    vec2
 ---@param radius number
----@param c      color
+---@param color  color
 ---@return nil
-function gui.circle(pos, radius, c) end
+function gui.circle(pos, radius, color) end
 --- Draws an image.
----@param tex   texture
----@param pos   vec2
----@param scale vec2
----@param c     color
----@return nil
-function gui.image(tex, pos, scale, c) end
---- Draws a rounded image.
----@param tex      texture
----@param pos      vec2
----@param scale    vec2
----@param c        color
----@param rounding? number
----@param flags?   integer
----@return nil
-function gui.image_rounded(tex, pos, scale, c, rounding, flags) end
---- Draws a rotated image.
----@param tex     texture
+---@param texture texture
 ---@param pos     vec2
 ---@param scale   vec2
----@param c       color
+---@param color   color
+---@return nil
+function gui.image(texture, pos, scale, color) end
+--- Draws a rounded image.
+---@param texture  texture
+---@param pos      vec2
+---@param scale    vec2
+---@param color    color
+---@param rounding? number
+---@param flags?   gui.rounding|integer
+---@return nil
+function gui.image_rounded(texture, pos, scale, color, rounding, flags) end
+--- Draws a rotated image.
+---@param texture texture
+---@param pos     vec2
+---@param scale   vec2
+---@param color   color
 ---@param degrees number
 ---@return nil
-function gui.image_rotated(tex, pos, scale, c, degrees) end
+function gui.image_rotated(texture, pos, scale, color, degrees) end
 --- Rebuilds the font atlas.
 ---@return nil
 function gui.rebuild() end
@@ -314,8 +316,8 @@ function gui.text(str) end
 ---@return rect
 function gui.rect(pos, scale) end
 --- Gets the width and height of some text.
----@param txt     string
+---@param text    string
 ---@param scale   number
 ---@param options? { wrap: number, font: font }
 ---@return vec2
-function gui.text_size(txt, scale, options) end
+function gui.text_size(text, scale, options) end

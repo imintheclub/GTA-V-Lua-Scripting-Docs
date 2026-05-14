@@ -88,6 +88,14 @@
 -- ---@param model string|integer
 -- function game.get_model_info(model): memory_address
 --
+-- ## is_ptfx_playing_at_coords
+-- Checks if a particle effect is playing at a position.
+-- ---@param asset string
+-- ---@param effect string
+-- ---@param coords vec3
+-- ---@param radius? number
+-- function game.is_ptfx_playing_at_coords(asset, effect, coords, radius?): bool
+--
 -- ### Example
 -- ```lua
 -- -- add $15M to the bank (2 for bank, 1 for wallet) !! detected !!
@@ -97,6 +105,9 @@
 --
 -- -- print your ped address
 -- print('CPed: ' .. tostring(game.entity_from_guid(players.me().ped)).value)
+--
+-- -- check for a particle at a position
+-- local is_playing = game.is_ptfx_playing_at_coords('scr_indep_fireworks', 'scr_indep_firework_fountain', vec3(1178.653, 2666.179, 37.881), 2.0)
 -- ```
 ---@class game
 game = {}
@@ -157,7 +168,7 @@ function game.host() end
 ---@param category integer
 ---@param action integer
 ---@param destination integer
----@param items table[]
+---@param items table[] { id, extra_inventory_id, price, stat, quantity }
 ---@return nil
 function game.basket_transaction(category, action, destination, items) end
 --- Invites a player to your session.
@@ -168,3 +179,10 @@ function game.invite_rockstar_id(rockstar_id) end
 ---@param model string|integer
 ---@return memory_address
 function game.get_model_info(model) end
+--- Checks if a particle effect is playing at a position.
+---@param asset string
+---@param effect string
+---@param coords vec3
+---@param radius? number
+---@return boolean
+function game.is_ptfx_playing_at_coords(asset, effect, coords, radius) end

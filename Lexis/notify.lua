@@ -51,13 +51,14 @@
 ---@field join_failed   integer
 ---@field join_blocking integer
 ---@field tracking      integer
+---@alias notify.icon integer
 ---@class notify
 ---@field icon notify_icon
 notify = {}
 --- Pushes a notification to the queue.
 ---@param title string
 ---@param desc string
----@param options? { time: number, icon: integer }
+---@param options? { time: number, icon: notify.icon }
 ---@return nil
 function notify.push(title, desc, options) end
 --- Clears the notify queue.

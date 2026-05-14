@@ -1,6 +1,6 @@
 # Lexis Lua API Docs (EmmyLua Stubs)
 
-Typed Lua stub files for the Lexis scripting API, organized by module for editor autocomplete, hover docs, and type hints. This info was scraped on 03/03/2026. Also contains ShillenLua 1.7.1 as reference code, taken from [here](https://discord.com/channels/1181574376727003166/1453814961838231715/1458189966961279263).
+Typed Lua stub files for the Lexis scripting API, organized by module for editor autocomplete, hover docs, and type hints. This info was scraped on 05/14/2026.
 
 ## What This Repo Is
 
@@ -24,7 +24,7 @@ Primary upstream references in docs:
 - Module stubs by concern:
   - `account.lua`, `players.lua`, `game.lua`
   - `menu.lua`, `gui.lua`, `input.lua`, `notify.lua`
-  - `memory.lua`, `invoker.lua`, `scapi.lua`
+  - `memory.lua`, `invoker.lua`, `scapi.lua`, `ros.lua`
   - `http.lua`, `json.lua`, `regex.lua`, `math.lua`, `util.lua`
   - `dirs.lua`, `paths.lua`, `file.lua`, `script.lua`, `events.lua`, `constants.lua`, `pools.lua`, `request.lua`
 - `lexis_docs_example_console.lua`: example UI/console script demonstrating practical API usage patterns
@@ -45,7 +45,7 @@ Add to `.vscode/settings.json` in your script project:
   "Lua.workspace.library": [
     "${workspaceFolder}/.stubs/lexis"
   ],
-  "Lua.diagnostics.globals": ["this", "lexis", "menu", "game", "players", "gui", "input", "memory", "invoker", "notify", "http", "json", "regex", "paths", "dirs", "file", "script", "events", "constants", "pools", "request", "account", "scapi", "joaat"]
+  "Lua.diagnostics.globals": ["this", "lexis", "menu", "game", "players", "gui", "input", "memory", "invoker", "notify", "http", "json", "regex", "paths", "dirs", "file", "script", "events", "constants", "pools", "request", "account", "scapi", "ros", "joaat"]
 }
 ```
 

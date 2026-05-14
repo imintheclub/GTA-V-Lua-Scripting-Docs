@@ -33,9 +33,13 @@
 -- | string         | name              |
 -- | integer        | id                |
 -- | integer        | ped               |
+-- | memory_address | ped_ptr           |
 -- | integer        | vehicle           |
+-- | memory_address | vehicle_ptr       |
 -- | integer        | weapon_entity     |
+-- | memory_address | weapon_ptr        |
 -- | integer        | entity            |
+-- | memory_address | entity_ptr        |
 -- | integer        | model             |
 -- | integer        | vehicle_model     |
 -- | integer        | weapon_model      |
@@ -105,9 +109,13 @@
 ---@field name              string
 ---@field id                integer
 ---@field ped               integer
+---@field ped_ptr           memory_address
 ---@field vehicle           integer
+---@field vehicle_ptr       memory_address
 ---@field weapon_entity     integer
+---@field weapon_ptr        memory_address
 ---@field entity            integer
+---@field entity_ptr        memory_address
 ---@field model             integer
 ---@field vehicle_model     integer
 ---@field weapon_model      integer
@@ -150,8 +158,8 @@
 player = {}
 --- Force sync a node for this player's object.
 ---@param object memory_address
----@param type   integer
----@param node   integer
+---@param type   net_object|integer
+---@param node   data_node|integer
 ---@return nil
 function player:force_sync_node(object, type, node) end
 --- Teleport this player to coords.
@@ -164,8 +172,8 @@ function player:teleport(coords) end
 ---@return nil
 function player:script_event(event_hash, params) end
 --- Modify an outgoing sync node for this player.
----@param type integer
----@param node integer
+---@param type net_object|integer
+---@param node data_node|integer
 ---@param mods table
 ---@return nil
 function player:modify_outgoing_node(type, node, mods) end

@@ -13,7 +13,7 @@
 -- ### unsubscribe
 -- Delete a callback using the id returned from subscribe.
 -- ---@param id integer
--- function events.subscribe(id): nil
+-- function events.unsubscribe(id): nil
 --
 -- ### get
 -- Returns an event for a given callback id.
@@ -102,6 +102,7 @@
 ---@field scroll         integer
 ---@field key_press      integer
 ---@field char_press     integer
+---@alias events.event integer
 ---@class event
 ---@field enabled boolean
 ---@field fn      function
@@ -129,7 +130,7 @@
 ---@field event events_event_enum
 events = {}
 --- Register a callback to be fired when the event is handled, returning a callback id.
----@param type integer
+---@param type events.event
 ---@param callback fun(data: any)
 ---@return integer
 function events.subscribe(type, callback) end

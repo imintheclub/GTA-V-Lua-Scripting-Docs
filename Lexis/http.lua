@@ -58,13 +58,13 @@ http = {}
 
 --- Fetch data from a URL. Blocking.
 ---@param url string
----@param options { method: string, headers: table<string, string>[], body: string|integer[]|table }
+---@param options { method: string, headers: table<string, string>[], body: string|integer[]|json }
 ---@return http_result
 function http.fetch(url, options) end
 
 --- Fetch data from a URL async.
 ---@param url string
----@param options { method: string, headers: table<string, string>[], body: string|integer[]|table }
+---@param options { method: string, headers: table<string, string>[], body: string|integer[]|json }
 ---@param callback fun(result: http_result)
 ---@return boolean
 function http.fetch_async(url, options, callback) end
